@@ -17,7 +17,18 @@ Daging sapi 500 g, potong dadu 4 cm. Santan kental 400 ml dari 1 butir kelapa. B
 Sajikan hangat dengan nasi putih. Aromanya gurih rempah, pedas hangat, daging lembut berserat dan berminyak harum - rendang sejati yang makin enak keesokan hari."""
 
 
+def validate_recipe(text):
+    """Reject empty, oversized or control-character recipes before writing."""
+    if not 1 <= len(text) <= 1000:
+        raise ValueError(f"recipe length {len(text)} outside 1-1000 characters")
+    if any(ord(ch) < 0x20 and ch not in "\n\t" for ch in text):
+        raise ValueError("recipe contains control characters")
+    if not text.strip():
+        raise ValueError("recipe is only whitespace")
+
+
 def main():
+    validate_recipe(RECIPE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
